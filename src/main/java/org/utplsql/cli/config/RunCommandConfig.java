@@ -28,9 +28,10 @@ public class RunCommandConfig extends ConnectionConfig {
     private final String excludeSchemaExpr;
     private final String includeObjectExpr;
     private final String excludeObjectExpr;
+    private boolean supportInfo = true;
 
-    @ConstructorProperties({"connectString", "suitePaths", "reporters", "outputAnsiColor", "failureExitCode", "skipCompatibilityCheck", "includePackages", "excludePackages", "sourceMapping", "testMapping", "logConfigLevel", "timeoutInMinutes", "dbmsOutput", "randomTestOrder", "randomTestOrderSeed", "tags", "coverageSchemes", "oraStuckTimeout", "includeSchemaExpr", "excludeSchemaExpr", "includeObjectExpr", "excludeObjectExpr"})
-    public RunCommandConfig(String connectString, String[] suitePaths, ReporterConfig[] reporters, boolean outputAnsiColor, Integer failureExitCode, boolean skipCompatibilityCheck, String[] includePackages, String[] excludePackages, FileMapperConfig sourceMapping, FileMapperConfig testMapping, ConfigLevel logConfigLevel, Integer timeoutInMinutes, boolean dbmsOutput, boolean randomTestOrder, Integer randomTestOrderSeed, String[] tags, String[] coverageSchemes, Integer oraStuckTimeout, String includeSchemaExpr, String excludeSchemaExpr, String includeObjectExpr, String excludeObjectExpr) {
+    @ConstructorProperties({"connectString", "suitePaths", "reporters", "outputAnsiColor", "failureExitCode", "skipCompatibilityCheck", "includePackages", "excludePackages", "sourceMapping", "testMapping", "logConfigLevel", "timeoutInMinutes", "dbmsOutput", "randomTestOrder", "randomTestOrderSeed", "tags", "coverageSchemes", "oraStuckTimeout", "includeSchemaExpr", "excludeSchemaExpr", "includeObjectExpr", "excludeObjectExpr", "supportInfo"})
+    public RunCommandConfig(String connectString, String[] suitePaths, ReporterConfig[] reporters, boolean outputAnsiColor, Integer failureExitCode, boolean skipCompatibilityCheck, String[] includePackages, String[] excludePackages, FileMapperConfig sourceMapping, FileMapperConfig testMapping, ConfigLevel logConfigLevel, Integer timeoutInMinutes, boolean dbmsOutput, boolean randomTestOrder, Integer randomTestOrderSeed, String[] tags, String[] coverageSchemes, Integer oraStuckTimeout, String includeSchemaExpr, String excludeSchemaExpr, String includeObjectExpr, String excludeObjectExpr, boolean supportInfo) {
         super(connectString);
         this.suitePaths = suitePaths;
         this.reporters = reporters;
@@ -53,6 +54,7 @@ public class RunCommandConfig extends ConnectionConfig {
         this.excludeSchemaExpr = excludeSchemaExpr;
         this.includeObjectExpr = includeObjectExpr;
         this.excludeObjectExpr = excludeObjectExpr;
+        this.supportInfo = supportInfo;
     }
 
     public String[] getSuitePaths() {
@@ -129,6 +131,8 @@ public class RunCommandConfig extends ConnectionConfig {
 
     public String getExcludeObjectExpr() { return excludeObjectExpr; }
 
+    public boolean isSupportInfo() { return supportInfo; }
+
     public static class Builder {
 
         private String connectString;
@@ -153,6 +157,7 @@ public class RunCommandConfig extends ConnectionConfig {
         private String excludeSchemaExpr;
         private String includeObjectExpr;
         private String excludeObjectExpr;
+        private boolean supportInfo = true;
 
         public Builder connectString(String connectString) {
             this.connectString = connectString;
@@ -264,8 +269,13 @@ public class RunCommandConfig extends ConnectionConfig {
             return this;
         }
 
+        public Builder supportInfo(boolean supportInfo) {
+            this.supportInfo = supportInfo;
+            return this;
+        }
+
         public RunCommandConfig create() {
-            return new RunCommandConfig(connectString, suitePaths, reporters, outputAnsiColor, failureExitCode, skipCompatibilityCheck, includePackages, excludePackages, sourceMapping, testMapping, logConfigLevel, timeoutInMinutes, dbmsOutput, randomTestOrder, randomTestOrderSeed, tags, coverageSchemes, oraStuckTimeout, includeSchemaExpr, excludeSchemaExpr, includeObjectExpr, excludeObjectExpr);
+            return new RunCommandConfig(connectString, suitePaths, reporters, outputAnsiColor, failureExitCode, skipCompatibilityCheck, includePackages, excludePackages, sourceMapping, testMapping, logConfigLevel, timeoutInMinutes, dbmsOutput, randomTestOrder, randomTestOrderSeed, tags, coverageSchemes, oraStuckTimeout, includeSchemaExpr, excludeSchemaExpr, includeObjectExpr, excludeObjectExpr, supportInfo);
         }
     }
 }

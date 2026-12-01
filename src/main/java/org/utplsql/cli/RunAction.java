@@ -171,7 +171,8 @@ public class RunAction {
                 .excludeSchemaExpr(config.getExcludeSchemaExpr())
                 .includeObjectExpr(config.getIncludeObjectExpr())
                 .excludeObjectExpr(config.getExcludeObjectExpr())
-                .oraStuckTimeout(config.getOraStuckTimeout());
+                .oraStuckTimeout(config.getOraStuckTimeout())
+                .supportInfo(config.isSupportInfo());
     }
 
     private void outputMainInformation() {

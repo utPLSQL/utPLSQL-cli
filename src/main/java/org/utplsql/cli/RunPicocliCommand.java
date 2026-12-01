@@ -214,6 +214,13 @@ public class RunPicocliCommand implements IRunCommand {
     @Option(names = "--ora-stuck-timeout", description = "Sets a timeout around Reporter creation and retries when not ready after a while. 0 = no timeout.")
     Integer oraStuckTimeout = 0;
 
+    @Option(
+            names = {"--no-support-info"},
+            description = "Leaves out the utPLSQL support line from the documentation, TAP and HTML coverage reports. " +
+                    "Requires utPLSQL framework 3.2.4 or newer"
+    )
+    private boolean noSupportInfo = false;
+
     private RunAction runAction;
 
     private String[] splitOrEmpty(String value) {
@@ -281,6 +288,7 @@ public class RunPicocliCommand implements IRunCommand {
                 .excludeSchemaExpr(excludeSchemaExpr)
                 .includeObjectExpr(includeObjectExpr)
                 .excludeObjectExpr(excludeObjectExpr)
+                .supportInfo(!noSupportInfo)
                 .create();
     }
 

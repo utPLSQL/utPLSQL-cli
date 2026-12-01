@@ -53,7 +53,8 @@ public class PicocliRunCommandTest {
                 "-include-schema-expr=^APP$",
                 "-exclude-schema-expr=^APP_TEST$",
                 "-include-object-expr=^PKG_",
-                "-exclude-object-expr=_TMP$");
+                "-exclude-object-expr=_TMP$",
+                "--no-support-info");
 
         assertNotNull(config.getConnectString());
         assertThat( config.getSuitePaths(), is(new String[]{"app.betwnstr", "app.basic"}));
@@ -62,6 +63,7 @@ public class PicocliRunCommandTest {
         assertEquals( "^APP_TEST$", config.getExcludeSchemaExpr() );
         assertEquals( "^PKG_", config.getIncludeObjectExpr() );
         assertEquals( "_TMP$", config.getExcludeObjectExpr() );
+        assertFalse( config.isSupportInfo() );
         assertTrue( config.isOutputAnsiColor() );
         assertEquals( LoggerConfiguration.ConfigLevel.NONE, config.getLogConfigLevel());
         assertEquals( 10, config.getFailureExitCode());
