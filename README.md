@@ -236,6 +236,9 @@ The TNS alias used in the connect string must match the alias of the credential 
                      Format: --coverage-schemes=schema1[,schema2[,schema3]]
                      
 --ora-stuck-timeout - Sets a timeout around Reporter creation and retries when not ready after a while. 0 = no timeout.
+
+--no-support-info  - Leaves out the utPLSQL support line from the documentation, TAP and HTML coverage reports.
+                     Requires utPLSQL framework 3.2.4 or newer. Default: the line is printed
 ```
 
 Parameters -f, -o, -s are correlated. That is parameters -o and -s are controlling outputs for reporter specified by the preceding -f parameter.

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RunCommandConfigParamsArePassedToTestRunnerTest {
@@ -53,5 +54,22 @@ public class RunCommandConfigParamsArePassedToTestRunnerTest {
         assertThat( testRunner.getOptions().excludeSchemaExpr, equalTo("^APP_TEST$") );
         assertThat( testRunner.getOptions().includeObjectExpr, equalTo("^PKG_") );
         assertThat( testRunner.getOptions().excludeObjectExpr, equalTo("_TMP$") );
+    }
+
+    @Test
+    void supportInfoIsOnByDefault() {
+        RunCommandConfig config = new RunCommandConfig.Builder()
+                .create();
+        TestRunner testRunner = new RunAction(config).newTestRunner(new ArrayList<>());
+        assertTrue( testRunner.getOptions().supportInfo );
+    }
+
+    @Test
+    void supportInfoSwitchedOff() {
+        RunCommandConfig config = new RunCommandConfig.Builder()
+                .supportInfo(false)
+                .create();
+        TestRunner testRunner = new RunAction(config).newTestRunner(new ArrayList<>());
+        assertFalse( testRunner.getOptions().supportInfo );
     }
 }
