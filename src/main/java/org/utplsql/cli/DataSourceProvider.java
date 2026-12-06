@@ -14,12 +14,18 @@ import java.sql.SQLException;
 public class DataSourceProvider {
 
     private static final String TNS_ADMIN_PROPERTY = "oracle.net.tns_admin";
+    private static final String FAN_ENABLED_PROPERTY = "oracle.jdbc.fanEnabled";
 
     static {
         String tnsAdminFallback = getTnsAdminFallback(
                 System.getProperty(TNS_ADMIN_PROPERTY), System.getenv("TNS_ADMIN"), System.getenv("ORACLE_HOME"));
         if (tnsAdminFallback != null) {
             System.setProperty(TNS_ADMIN_PROPERTY, tnsAdminFallback);
+        }
+        // The cli doesn't use Fast Application Notification. With FAN enabled, the driver tries to subscribe to ONS,
+        // which can delay connecting by 30 seconds and log "attempt to configure ONS in FanManager failed".
+        if (System.getProperty(FAN_ENABLED_PROPERTY) == null) {
+            System.setProperty(FAN_ENABLED_PROPERTY, "false");
         }
     }
 
