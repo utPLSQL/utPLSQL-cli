@@ -141,6 +141,17 @@ export TNS_ADMIN=$HOME/oracle/network/admin
 
 The TNS alias used in the connect string must match the alias of the credential stored in the wallet.
 
+#### Oracle JDBC driver properties
+
+Properties of the Oracle JDBC driver can be passed as Java system properties in the `JAVA_OPTS` environment variable.
+
+To run the tests in a specific edition (Edition-Based Redefinition), set `oracle.jdbc.editionName`:
+```
+export JAVA_OPTS="-Doracle.jdbc.editionName=MY_EDITION"
+utplsql run app/pass@MYDATABASE
+```
+On Windows, use `set JAVA_OPTS=-Doracle.jdbc.editionName=MY_EDITION`.
+
 ### run
 `utplsql run <ConnectionURL> [<options>]`
                                                                  
