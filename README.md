@@ -365,3 +365,7 @@ Since v3.1.0 you can call custom reporters (PL/SQL) via cli, too. Just call the 
 ```
 utplsql run hr/hr@xe -p=hr_test -f=my_custom_reporter -o=run.log -s
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md)
