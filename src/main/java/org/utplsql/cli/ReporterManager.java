@@ -5,6 +5,7 @@ import org.utplsql.api.reporter.CoreReporters;
 import org.utplsql.api.reporter.Reporter;
 import org.utplsql.api.reporter.ReporterFactory;
 import org.utplsql.cli.config.ReporterConfig;
+import org.utplsql.cli.exception.InvalidReporterNameException;
 import org.utplsql.cli.reporters.ReporterOptionsAware;
 
 import javax.sql.DataSource;
@@ -17,8 +18,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 
 class ReporterManager {
+
+    /**
+     * Unquoted Oracle identifier of the reporter type, optionally prefixed by its schema
+     */
+    private static final Pattern REPORTER_NAME_PATTERN =
+            Pattern.compile("([A-Za-z][A-Za-z0-9_$#]*\\.)?[A-Za-z][A-Za-z0-9_$#]*");
 
     private final List<ReporterOptions> reporterOptionsList;
     private List<Exception> reporterGatherErrors;
@@ -36,6 +44,9 @@ class ReporterManager {
     private void loadOptionsFromConfigs(ReporterConfig[] reporterConfigs) {
         boolean printToScreen = false;
         for (ReporterConfig reporterConfig : reporterConfigs) {
+            if (!REPORTER_NAME_PATTERN.matcher(reporterConfig.getName()).matches()) {
+                throw new InvalidReporterNameException(reporterConfig.getName());
+            }
             ReporterOptions option = new ReporterOptions(
                     reporterConfig.getName(),
                     reporterConfig.getOutput());

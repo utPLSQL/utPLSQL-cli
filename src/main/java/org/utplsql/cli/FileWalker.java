@@ -35,17 +35,18 @@ public class FileWalker {
 
         for (File file : directoryFiles) {
             if (file.isFile()) {
-                String absolutePath = file.getAbsolutePath();
-
-                if (relative) {
-                    absolutePath = absolutePath.substring(baseDir.getAbsolutePath().length() + 1);
-                }
-
-                fileList.add(absolutePath);
+                fileList.add(relative ? relativePath(baseDir, file) : file.getAbsolutePath());
             } else {
                 listDirFiles(baseDir, file, fileList, relative);
             }
         }
+    }
+
+    /**
+     * @return the path of the file relative to baseDir, also when baseDir is a filesystem root such as / or C:\
+     */
+    static String relativePath(File baseDir, File file) {
+        return baseDir.getAbsoluteFile().toPath().relativize(file.getAbsoluteFile().toPath()).toString();
     }
 
 }

@@ -15,6 +15,7 @@ import org.utplsql.api.reporter.ReporterFactory;
 import org.utplsql.cli.config.FileMapperConfig;
 import org.utplsql.cli.config.RunCommandConfig;
 import org.utplsql.cli.exception.DatabaseConnectionFailed;
+import org.utplsql.cli.exception.InvalidReporterNameException;
 import org.utplsql.cli.exception.ReporterTimeoutException;
 import org.utplsql.cli.log.StringBlockFormatter;
 
@@ -106,7 +107,7 @@ public class RunAction {
             logger.info("All tests done.");
         } catch (OracleCreateStatmenetStuckException e) {
             throw e;
-        } catch (DatabaseNotCompatibleException | UtPLSQLNotInstalledException | DatabaseConnectionFailed | ReporterTimeoutException e) {
+        } catch (DatabaseNotCompatibleException | UtPLSQLNotInstalledException | DatabaseConnectionFailed | ReporterTimeoutException | InvalidReporterNameException e) {
             System.out.println(e.getMessage());
             returnCode = Cli.DEFAULT_ERROR_CODE;
         } catch (Throwable e) {
