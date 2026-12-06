@@ -120,6 +120,8 @@
                     <configurationDirectory>etc</configurationDirectory>
                     <repositoryName>lib</repositoryName>
                     <repositoryLayout>flat</repositoryLayout>
+                    <!-- Copy of the plugin's internal template, with JAVACMD quoted so it can be a path with spaces -->
+                    <windowsScriptTemplate>${project.basedir}/src/main/appassembler/windowsBinTemplate</windowsScriptTemplate>
                     <programs>
                         <program>
                             <mainClass>org.utplsql.cli.Cli</mainClass>
