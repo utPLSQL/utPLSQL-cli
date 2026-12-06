@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Created by Vinicius on 18/06/2017.
@@ -37,6 +38,14 @@ class FileWalkerTest {
                 BASE_DIR.getAbsolutePath() + "/source/script.sql".replace('/', File.separatorChar),
                 BASE_DIR.getAbsolutePath() + "/source/triggers/trigger.trg".replace('/', File.separatorChar),
         }, fileList.toArray());
+    }
+
+    @Test
+    void relativePath_BaseDirIsFilesystemRoot() {
+        File root = BASE_DIR.toPath().getRoot().toFile();
+        File file = new File(root, "src/script.sql");
+
+        assertEquals("src/script.sql".replace('/', File.separatorChar), FileWalker.relativePath(root, file));
     }
 
 }
