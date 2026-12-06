@@ -211,7 +211,8 @@ public class RunPicocliCommand implements IRunCommand {
     @Option(names = "-h", usageHelp = true, description = "display this help and exit")
     boolean help;
 
-    @Option(names = "--ora-stuck-timeout", description = "Sets a timeout around Reporter creation and retries when not ready after a while. 0 = no timeout.")
+    @Option(names = "--ora-stuck-timeout", description = "Timeout in seconds for creating the statement that runs the tests. When it is exceeded, the run is retried, " +
+            "up to 4 attempts in total. Default: 0 = no timeout")
     Integer oraStuckTimeout = 0;
 
     @Option(
